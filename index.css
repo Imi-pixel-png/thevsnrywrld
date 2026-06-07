@@ -1,0 +1,229 @@
+body{
+     background-color: rgb(167, 0, 244);
+     margin: 0;
+     padding: 0;
+     height: 100vh;
+     width: 100vw;
+     
+}
+h1{
+     font-size: 1rem;
+    font-size: clamp(1rem, 0.0385rem + 4.1026vw, 3rem);
+    font-family: milker;
+    text-align: center;
+}
+.top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    background-color: black;
+    color: white;
+}
+
+header{
+    color: white;
+    display: flex;
+    margin: 1rem;
+}
+/* 1. Reset the UL for desktop */
+.navbar ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* 2. Mobile Styles */
+@media (max-width: 40em) {
+    .navbar ul {
+        display: none; /* Hide by default on mobile */
+        flex-direction: column;
+        width: 100%;
+        background-color: black; /* Ensure it's visible against the background */
+        position: absolute;
+        top: 50px; /* Adjust based on your header height */
+        left: 0;
+    }
+
+    /* 3. This is the crucial part: when .active is added via JS */
+    .navbar.active ul {
+        display: flex;
+    }
+}
+.navbar li{
+    list-style-type: none;
+    font-family: gotham;
+     @media(width<=40em){
+        text-align: center;
+     }
+}
+.navbar li a{
+    text-decoration: none;
+    color: white;
+    padding: 1rem;
+    display: block;
+}
+.navbar li:hover{
+    background-color: rgb(167, 0, 244);
+}
+.toggle .bar{
+    height: 3px;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    @media(width<=40em){
+   
+}
+ 
+}
+
+.toggle{
+    position: absolute;
+    top: .75rem;
+    right: 1rem;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    @media(width<=40em){
+        display: flex;
+    }
+
+}
+
+
+.image-box{
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    background-image: url('colll.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 40%;
+
+}
+img{
+    height: auto;
+    max-width: 30%;
+}
+h2{
+    font-size: 1rem;
+    font-size: clamp(1rem, 0.0385rem + 4.1026vw, 3rem);
+    font-family: milker;
+    color: white;
+    margin: 1rem;
+}
+p{
+    margin: 1rem;
+    color: white;
+    font-family: gotham;
+    
+}
+.button-box{
+    margin: 1rem;
+    display: flex;
+}
+.collect{
+    padding: 16px;
+    margin: 8px;
+    background-color: red;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: gotham;
+}
+.review{
+    padding: 16px;
+    margin: 8px;
+    border-radius: 8px;
+    border: white solid 1px;
+    cursor: pointer;
+    background-color: none;
+    color: white;
+    text-decoration: none;
+    
+}
+.bt{
+    color: white;
+    
+}
+
+footer{
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+h3{
+    font-family: gotham;
+    font-size: 0.8rem;
+}
+
+.about{
+    background-color: white;
+    width: 100%;
+    min-height: 30%;
+    display: grid;
+
+}
+h4{
+    font-size: 1rem;
+    font-size: clamp(1rem, 0.0385rem + 4.1026vw, 3rem);
+    font-family: milker;
+    color: black;
+    margin: 1rem;
+    margin-bottom: 2rem;
+}
+.about-me{
+    color: black;
+}
+
+.momo{
+    width: 30%;
+    height: auto;
+}
+.text2{
+    background-color: black;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+/* ==========================================================================
+   Mobile First Styling (Default)
+   ========================================================================== */
+.about-section {
+    display: flex;
+    flex-direction: column; /* Stacks items vertically on small screens */
+    gap: 20px;              /* Spacing between the image and text */
+    padding: 20px;
+    background-color: black;
+}
+
+.about-image img {
+    width: 100%;            /* Makes image responsive to mobile screens */
+    height: auto;
+    border-radius: 8px;     /* Optional: rounds image corners slightly */
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   PC / Desktop Styling (Screens wider than 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .about-section {
+        flex-direction: row-reverse; /* Flips the row order: text on left, image on right */
+        align-items: center;         /* Centers them vertically side-by-side */
+        justify-content: space-between;
+        max-width: 1200px;           /* Prevents layout from getting too wide on huge monitors */
+        margin: 0 auto;
+    }
+
+    .text, .about-image {
+        flex: 1;                     /* Gives the text and image equal width (50% each) */
+    }
+}
